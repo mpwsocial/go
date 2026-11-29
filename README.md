@@ -13,7 +13,7 @@ Collection paths become nested methods (example):
 Deprecated flat tokenization paths (`omnichain/tokenization/erc20/...`) remain as aliases and call the `/standards/` routes.
 
 ```bash
-go get github.com/mpwsocial/go@v0.3.0
+go get github.com/mpwsocial/go@v0.3.1
 ```
 
 ```go
