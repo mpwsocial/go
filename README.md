@@ -2,7 +2,7 @@
 
 Official merchant REST SDK. Environments: `test` → `https://dev.moipayway.co`, `live` → `https://api.moipayway.co`.
 
-API reference: [https://documenter.getpostman.com/view/11919136/2sBYHXPdcb](https://documenter.getpostman.com/view/11919136/2sBYHXPdcb)
+API reference: [https://documenter.getpostman.com/view/11919136/2sBYHXPxVL](https://documenter.getpostman.com/view/11919136/2sBYHXPxVL)
 
 Collection paths become nested methods (example):
 
@@ -13,7 +13,7 @@ Collection paths become nested methods (example):
 Deprecated flat tokenization paths (`omnichain/tokenization/erc20/...`) remain as aliases and call the `/standards/` routes.
 
 ```bash
-go get github.com/mpwsocial/go@v0.2.0
+go get github.com/mpwsocial/go@v0.3.0
 ```
 
 ```go

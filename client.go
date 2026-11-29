@@ -29,7 +29,6 @@ type Client struct {
 	Misc *Misc
 	Omnichain *Omnichain
 	Simulation *Simulation
-	System *System
 	User *User
 	Verification *Verification
 	Wallet *Wallet
@@ -64,7 +63,6 @@ func New(apiKey, environment string) (*Client, error) {
 	c.Misc = newMisc(c)
 	c.Omnichain = newOmnichain(c)
 	c.Simulation = newSimulation(c)
-	c.System = newSystem(c)
 	c.User = newUser(c)
 	c.Verification = newVerification(c)
 	c.Wallet = newWallet(c)
@@ -167,6 +165,7 @@ func newAccount(c *Client) *Account {
 type AccountMerchant struct {
 	c *Client
 	Product *AccountMerchantProduct
+	ProductPolicy *AccountMerchantProductPolicy
 	Team *AccountMerchantTeam
 }
 
@@ -174,6 +173,7 @@ func newAccountMerchant(c *Client) *AccountMerchant {
 	return &AccountMerchant{
 		c: c,
 		Product: newAccountMerchantProduct(c),
+		ProductPolicy: newAccountMerchantProductPolicy(c),
 		Team: newAccountMerchantTeam(c),
 	}
 }
@@ -196,6 +196,52 @@ type AccountMerchantProductSubscription struct {
 
 func newAccountMerchantProductSubscription(c *Client) *AccountMerchantProductSubscription {
 	return &AccountMerchantProductSubscription{
+		c: c,
+	}
+}
+
+type AccountMerchantProductPolicy struct {
+	c *Client
+	Actor *AccountMerchantProductPolicyActor
+	Coverage *AccountMerchantProductPolicyCoverage
+	Request *AccountMerchantProductPolicyRequest
+}
+
+func newAccountMerchantProductPolicy(c *Client) *AccountMerchantProductPolicy {
+	return &AccountMerchantProductPolicy{
+		c: c,
+		Actor: newAccountMerchantProductPolicyActor(c),
+		Coverage: newAccountMerchantProductPolicyCoverage(c),
+		Request: newAccountMerchantProductPolicyRequest(c),
+	}
+}
+
+type AccountMerchantProductPolicyActor struct {
+	c *Client
+}
+
+func newAccountMerchantProductPolicyActor(c *Client) *AccountMerchantProductPolicyActor {
+	return &AccountMerchantProductPolicyActor{
+		c: c,
+	}
+}
+
+type AccountMerchantProductPolicyCoverage struct {
+	c *Client
+}
+
+func newAccountMerchantProductPolicyCoverage(c *Client) *AccountMerchantProductPolicyCoverage {
+	return &AccountMerchantProductPolicyCoverage{
+		c: c,
+	}
+}
+
+type AccountMerchantProductPolicyRequest struct {
+	c *Client
+}
+
+func newAccountMerchantProductPolicyRequest(c *Client) *AccountMerchantProductPolicyRequest {
+	return &AccountMerchantProductPolicyRequest{
 		c: c,
 	}
 }
@@ -254,6 +300,8 @@ func newMisc(c *Client) *Misc {
 
 type Omnichain struct {
 	c *Client
+	Lending *OmnichainLending
+	Staking *OmnichainStaking
 	Storage *OmnichainStorage
 	Tokenization *OmnichainTokenization
 	Wallet *OmnichainWallet
@@ -262,9 +310,79 @@ type Omnichain struct {
 func newOmnichain(c *Client) *Omnichain {
 	return &Omnichain{
 		c: c,
+		Lending: newOmnichainLending(c),
+		Staking: newOmnichainStaking(c),
 		Storage: newOmnichainStorage(c),
 		Tokenization: newOmnichainTokenization(c),
 		Wallet: newOmnichainWallet(c),
+	}
+}
+
+type OmnichainLending struct {
+	c *Client
+	Protocols *OmnichainLendingProtocols
+	System *OmnichainLendingSystem
+}
+
+func newOmnichainLending(c *Client) *OmnichainLending {
+	return &OmnichainLending{
+		c: c,
+		Protocols: newOmnichainLendingProtocols(c),
+		System: newOmnichainLendingSystem(c),
+	}
+}
+
+type OmnichainLendingProtocols struct {
+	c *Client
+}
+
+func newOmnichainLendingProtocols(c *Client) *OmnichainLendingProtocols {
+	return &OmnichainLendingProtocols{
+		c: c,
+	}
+}
+
+type OmnichainLendingSystem struct {
+	c *Client
+}
+
+func newOmnichainLendingSystem(c *Client) *OmnichainLendingSystem {
+	return &OmnichainLendingSystem{
+		c: c,
+	}
+}
+
+type OmnichainStaking struct {
+	c *Client
+	Protocols *OmnichainStakingProtocols
+	System *OmnichainStakingSystem
+}
+
+func newOmnichainStaking(c *Client) *OmnichainStaking {
+	return &OmnichainStaking{
+		c: c,
+		Protocols: newOmnichainStakingProtocols(c),
+		System: newOmnichainStakingSystem(c),
+	}
+}
+
+type OmnichainStakingProtocols struct {
+	c *Client
+}
+
+func newOmnichainStakingProtocols(c *Client) *OmnichainStakingProtocols {
+	return &OmnichainStakingProtocols{
+		c: c,
+	}
+}
+
+type OmnichainStakingSystem struct {
+	c *Client
+}
+
+func newOmnichainStakingSystem(c *Client) *OmnichainStakingSystem {
+	return &OmnichainStakingSystem{
+		c: c,
 	}
 }
 
@@ -440,6 +558,7 @@ type OmnichainTokenizationStandards struct {
 	c *Client
 	Erc1155 *OmnichainTokenizationStandardsErc1155
 	Erc20 *OmnichainTokenizationStandardsErc20
+	Erc3643 *OmnichainTokenizationStandardsErc3643
 	Erc721 *OmnichainTokenizationStandardsErc721
 	Sep41 *OmnichainTokenizationStandardsSep41
 }
@@ -449,6 +568,7 @@ func newOmnichainTokenizationStandards(c *Client) *OmnichainTokenizationStandard
 		c: c,
 		Erc1155: newOmnichainTokenizationStandardsErc1155(c),
 		Erc20: newOmnichainTokenizationStandardsErc20(c),
+		Erc3643: newOmnichainTokenizationStandardsErc3643(c),
 		Erc721: newOmnichainTokenizationStandardsErc721(c),
 		Sep41: newOmnichainTokenizationStandardsSep41(c),
 	}
@@ -470,6 +590,16 @@ type OmnichainTokenizationStandardsErc20 struct {
 
 func newOmnichainTokenizationStandardsErc20(c *Client) *OmnichainTokenizationStandardsErc20 {
 	return &OmnichainTokenizationStandardsErc20{
+		c: c,
+	}
+}
+
+type OmnichainTokenizationStandardsErc3643 struct {
+	c *Client
+}
+
+func newOmnichainTokenizationStandardsErc3643(c *Client) *OmnichainTokenizationStandardsErc3643 {
+	return &OmnichainTokenizationStandardsErc3643{
 		c: c,
 	}
 }
@@ -676,40 +806,6 @@ type SimulationTransfer struct {
 
 func newSimulationTransfer(c *Client) *SimulationTransfer {
 	return &SimulationTransfer{
-		c: c,
-	}
-}
-
-type System struct {
-	c *Client
-	Merchant *SystemMerchant
-}
-
-func newSystem(c *Client) *System {
-	return &System{
-		c: c,
-		Merchant: newSystemMerchant(c),
-	}
-}
-
-type SystemMerchant struct {
-	c *Client
-	ProductSetting *SystemMerchantProductSetting
-}
-
-func newSystemMerchant(c *Client) *SystemMerchant {
-	return &SystemMerchant{
-		c: c,
-		ProductSetting: newSystemMerchantProductSetting(c),
-	}
-}
-
-type SystemMerchantProductSetting struct {
-	c *Client
-}
-
-func newSystemMerchantProductSetting(c *Client) *SystemMerchantProductSetting {
-	return &SystemMerchantProductSetting{
 		c: c,
 	}
 }
@@ -1176,6 +1272,54 @@ func (s *AccountMerchantProductSubscription) Initiate(body map[string]any) (map[
 	return s.c.Request("POST", "account/merchant/product/subscription/initiate", body, true)
 }
 
+func (s *AccountMerchantProductPolicy) Enable(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/enable", body, true)
+}
+
+func (s *AccountMerchantProductPolicy) Update(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/update", body, true)
+}
+
+func (s *AccountMerchantProductPolicy) View(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/view", body, true)
+}
+
+func (s *AccountMerchantProductPolicyActor) Add(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/actor/add", body, true)
+}
+
+func (s *AccountMerchantProductPolicyActor) Remove(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/actor/remove", body, true)
+}
+
+func (s *AccountMerchantProductPolicyActor) View(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/actor/view", body, true)
+}
+
+func (s *AccountMerchantProductPolicyCoverage) Add(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/coverage/add", body, true)
+}
+
+func (s *AccountMerchantProductPolicyCoverage) Remove(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/coverage/remove", body, true)
+}
+
+func (s *AccountMerchantProductPolicyCoverage) View(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/coverage/view", body, true)
+}
+
+func (s *AccountMerchantProductPolicyRequest) Approve(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/request/approve", body, true)
+}
+
+func (s *AccountMerchantProductPolicyRequest) Reject(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/request/reject", body, true)
+}
+
+func (s *AccountMerchantProductPolicyRequest) View(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "account/merchant/product-policy/request/view", body, true)
+}
+
 func (s *AccountMerchantTeam) Add(body map[string]any) (map[string]any, error) {
 	return s.c.Request("POST", "account/merchant/team/add", body, true)
 }
@@ -1298,6 +1442,102 @@ func (s *Misc) StateProvinceRegion(body map[string]any) (map[string]any, error) 
 
 func (s *Misc) SupportedCurrencies(body map[string]any) (map[string]any, error) {
 	return s.c.Request("POST", "supported-currencies", body, true)
+}
+
+func (s *OmnichainLending) Borrow(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/borrow", body, true)
+}
+
+func (s *OmnichainLending) Position(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/position", body, true)
+}
+
+func (s *OmnichainLending) Positions(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/positions", body, true)
+}
+
+func (s *OmnichainLending) Repay(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/repay", body, true)
+}
+
+func (s *OmnichainLending) Supply(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/supply", body, true)
+}
+
+func (s *OmnichainLending) Transactions(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/transactions", body, true)
+}
+
+func (s *OmnichainLending) Withdraw(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/withdraw", body, true)
+}
+
+func (s *OmnichainLendingProtocols) Info(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/protocols/info", body, true)
+}
+
+func (s *OmnichainLendingProtocols) List(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/protocols/list", body, true)
+}
+
+func (s *OmnichainLendingProtocols) Register(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/protocols/register", body, true)
+}
+
+func (s *OmnichainLendingSystem) Capabilities(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/system/capabilities", body, true)
+}
+
+func (s *OmnichainLendingSystem) Chains(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/lending/system/chains", body, true)
+}
+
+func (s *OmnichainStaking) ClaimRewards(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/claim-rewards", body, true)
+}
+
+func (s *OmnichainStaking) Position(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/position", body, true)
+}
+
+func (s *OmnichainStaking) Positions(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/positions", body, true)
+}
+
+func (s *OmnichainStaking) Stake(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/stake", body, true)
+}
+
+func (s *OmnichainStaking) Transactions(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/transactions", body, true)
+}
+
+func (s *OmnichainStaking) Unstake(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/unstake", body, true)
+}
+
+func (s *OmnichainStaking) Withdraw(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/withdraw", body, true)
+}
+
+func (s *OmnichainStakingProtocols) Info(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/protocols/info", body, true)
+}
+
+func (s *OmnichainStakingProtocols) List(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/protocols/list", body, true)
+}
+
+func (s *OmnichainStakingProtocols) Register(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/protocols/register", body, true)
+}
+
+func (s *OmnichainStakingSystem) Capabilities(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/system/capabilities", body, true)
+}
+
+func (s *OmnichainStakingSystem) Chains(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/staking/system/chains", body, true)
 }
 
 func (s *OmnichainStorage) Details(body map[string]any) (map[string]any, error) {
@@ -1608,6 +1848,66 @@ func (s *OmnichainTokenizationStandardsErc20) Unpause(body map[string]any) (map[
 	return s.c.Request("POST", "omnichain/tokenization/standards/erc20/unpause", body, true)
 }
 
+func (s *OmnichainTokenizationStandardsErc3643) Balance(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/balance", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Burn(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/burn", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) CanTransfer(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/can-transfer", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) ClaimIssue(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/claim-issue", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) ClaimRevoke(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/claim-revoke", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Deploy(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/deploy", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) ForcedTransfer(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/forced-transfer", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) IdentityDelete(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/identity-delete", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) IdentityRegister(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/identity-register", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) IdentityUpdate(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/identity-update", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Info(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/info", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) IsVerified(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/is-verified", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Mint(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/mint", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Transactions(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/transactions", body, true)
+}
+
+func (s *OmnichainTokenizationStandardsErc3643) Transfer(body map[string]any) (map[string]any, error) {
+	return s.c.Request("POST", "omnichain/tokenization/standards/erc3643/transfer", body, true)
+}
+
 func (s *OmnichainTokenizationStandardsErc721) Balance(body map[string]any) (map[string]any, error) {
 	return s.c.Request("POST", "omnichain/tokenization/standards/erc721/balance", body, true)
 }
@@ -1802,22 +2102,6 @@ func (s *SimulationDirectDebit) Status(body map[string]any) (map[string]any, err
 
 func (s *SimulationTransfer) InitiatedOrder(body map[string]any) (map[string]any, error) {
 	return s.c.Request("POST", "simulation/transfer/initiated-order", body, true)
-}
-
-func (s *SystemMerchantProductSetting) Add(body map[string]any) (map[string]any, error) {
-	return s.c.Request("POST", "system/merchant/product-setting/add", body, true)
-}
-
-func (s *SystemMerchantProductSetting) Delete(body map[string]any) (map[string]any, error) {
-	return s.c.Request("POST", "system/merchant/product-setting/delete", body, true)
-}
-
-func (s *SystemMerchantProductSetting) Update(body map[string]any) (map[string]any, error) {
-	return s.c.Request("POST", "system/merchant/product-setting/update", body, true)
-}
-
-func (s *SystemMerchantProductSetting) View(body map[string]any) (map[string]any, error) {
-	return s.c.Request("POST", "system/merchant/product-setting/view", body, true)
 }
 
 func (s *UserAccountBusiness) Create(body map[string]any) (map[string]any, error) {
